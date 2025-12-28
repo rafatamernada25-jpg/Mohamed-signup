@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> MADA  / Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #6e8efb, #a777e3);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .signup-container {
+      max-width: 420px;
+      width: 100%;
+      margin: 20px;
+      padding: 40px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+    
+    .logo {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #5d5fef;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+    
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #f8f9ff;
+      font-size: 1rem;
+      box-sizing: border-box;
+      transition: border 0.3s ease;
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: #5d5fef;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(93, 95, 239, 0.2);
+    }
+    
+    button[type="submit"] {
+      width: 100%;
+      padding: 16px;
+      background: #5d5fef;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s ease;
+    }
+    
+    button[type="submit"]:hover {
+      background: #4a4bdb;
+    }
+
+    #signupSuccess {
+      display: none;
+      margin-top: 20px;
+      color: #28a745;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <div class="logo">Create Your Account</div>
+
+    <form id="signupForm">
+      <input type="text" id="signupName" required placeholder="Full Name">
+      <input type="text" id="signupID" required placeholder="User ID">
+      <input type="tel" id="signupPhone" required placeholder="Phone Number">
+      <input type="email" id="signupEmail" required placeholder="Email Address">
+      <input type="text" id="signupAddress" required placeholder="Home Address">
+      
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <div id="signupSuccess">Data saved to Local Storage!</div>
+  </div>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Capture the values from the form
+      const name = document.getElementById('signupName').value;
+      const id = document.getElementById('signupID').value;
+      const phone = document.getElementById('signupPhone').value;
+      const email = document.getElementById('signupEmail').value;
+      const address = document.getElementById('signupAddress').value;
+
+      // STORE EVERY ELEMENT ALONE (Individual Keys)
+      localStorage.setItem('user_name', name);
+      localStorage.setItem('user_id', id);
+      localStorage.setItem('user_phone', phone);
+      localStorage.setItem('user_email', email);
+      localStorage.setItem('user_address', address);
+
+      // Feedback for the user
+      document.getElementById('signupSuccess').style.display = 'block';
+      
+      console.log("Items saved individually in Local Storage.");
+    });
+  </script>
+
+</body>
+</html>
